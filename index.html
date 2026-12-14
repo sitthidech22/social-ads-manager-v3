@@ -1,258 +1,33 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142a4c">
-<title>Social Ads Manager V2.0</title>
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4e"><title>Social Ads Manager V4</title>
 <style>
-:root{--navy:#142a4c;--blue:#1769e8;--bg:#f2f5fb;--ink:#17243b;--muted:#718096;--line:#e3e9f2;--white:#fff;--green:#07865d;--red:#c24141}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--navy);color:white;padding:22px 18px 20px;border-radius:0 0 22px 22px}
-header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#cbd8ea;font-size:13px}
-main{max-width:980px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;overflow:auto;margin:16px 0}
-nav button{white-space:nowrap;border:0;background:#e4ebf7;color:#263b5c;padding:11px 15px;border-radius:12px;font-weight:700}
-nav button.active,.primary{background:var(--blue);color:white}
-.panel{display:none}.panel.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #19345b0a}
-h2{font-size:19px;margin:0 0 15px}h3{font-size:16px;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:#f7f9fd;border:1px solid var(--line);border-radius:13px;padding:13px}
-.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:10px;background:white;color:var(--ink);font:inherit}
-textarea{min-height:90px;resize:vertical}
-button{cursor:pointer;font:inherit}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700}
-.primary{background:var(--blue);color:#fff}.secondary{background:#eaf0f9;color:#234064}.danger{background:#fff0f0;color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}
-.item-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.pill{display:inline-block;background:#eaf7f1;color:var(--green);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
-.muted{color:var(--muted);font-size:13px}.empty{padding:20px;text-align:center;color:var(--muted);background:#f8fafd;border-radius:12px}
-.notice{background:#fff8e7;border:1px solid #f2dfa9;color:#765719;border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}}
-</style>
-</head>
-<body>
-<header><h1>🚀 SOCIAL ADS MANAGER</h1><p>V2.0 · AI-assisted campaign workspace</p></header>
-<main>
-<nav aria-label="เมนูหลัก">
-<button class="active" data-tab="dashboard">Dashboard</button>
-<button data-tab="campaigns">แคมเปญ</button>
-<button data-tab="clients">ลูกค้า</button>
-<button data-tab="creator">AI Ad Creator</button>
-<button data-tab="reports">รายงาน</button>
-</nav>
-
-<section id="dashboard" class="panel active">
- <div class="card"><h2>📊 ภาพรวมระบบ</h2><div class="stats">
-  <div class="stat"><span>แคมเปญทั้งหมด</span><strong id="statCampaigns">0</strong></div>
-  <div class="stat"><span>งบประมาณรวม</span><strong id="statBudget">฿0</strong></div>
-  <div class="stat"><span>ลูกค้า</span><strong id="statClients">0</strong></div>
-  <div class="stat"><span>แพลตฟอร์มที่รองรับ</span><strong>4</strong></div>
- </div></div>
- <div class="card"><h2>🌐 แพลตฟอร์ม</h2><div class="grid">
-  <div class="item">📘 <b>Facebook</b><div class="muted">Meta Ads · เตรียมเชื่อม API</div></div>
-  <div class="item">📸 <b>Instagram</b><div class="muted">Meta Ads · เตรียมเชื่อม API</div></div>
-  <div class="item">🎵 <b>TikTok</b><div class="muted">TikTok Ads · เตรียมเชื่อม API</div></div>
-  <div class="item">▶️ <b>YouTube</b><div class="muted">Google Ads · เตรียมเชื่อม API</div></div>
- </div></div>
- <div class="card"><h2>🕘 แคมเปญล่าสุด</h2><div id="recentCampaigns" class="empty">ยังไม่มีแคมเปญ</div></div>
- <div class="card">
-  <h2>📱 ข้อมูลในโทรศัพท์</h2>
-  <p class="muted">ข้อมูลแคมเปญและลูกค้าจะบันทึกไว้ในเบราว์เซอร์เครื่องนี้ ไม่ได้ส่งไปเก็บบน Render</p>
-  <p id="storageStatus" class="pill">กำลังตรวจสอบพื้นที่จัดเก็บ...</p>
-  <div class="actions">
-   <button class="btn primary" type="button" id="exportBackup">⬇️ สำรองข้อมูล</button>
-   <button class="btn secondary" type="button" id="importBackup">⬆️ กู้คืนข้อมูล</button>
-   <input type="file" id="backupFile" accept="application/json,.json" hidden>
-  </div>
-  <p class="muted">ควรสำรองข้อมูลเป็นระยะ และก่อนเปลี่ยนโทรศัพท์ ล้างข้อมูลเบราว์เซอร์ หรือถอนการติดตั้งแอป</p>
- </div>
-</section>
-
-<section id="campaigns" class="panel">
- <div class="card"><h2>📣 สร้างแคมเปญ</h2>
-  <form id="campaignForm">
-   <label for="campName">ชื่อแคมเปญ</label><input id="campName" required maxlength="80" placeholder="เช่น โปรโมทเพจ AI">
-   <div class="formgrid">
-    <div><label for="campClient">ลูกค้า</label><select id="campClient"><option value="">เจ้าของบัญชี / ยังไม่ระบุ</option></select></div>
-    <div><label for="campPlatform">แพลตฟอร์ม</label><select id="campPlatform"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option></select></div>
-    <div><label for="campGoal">วัตถุประสงค์</label><select id="campGoal"><option>เพิ่มผู้ติดตาม</option><option>เพิ่มการเข้าถึง</option><option>เพิ่มข้อความ</option><option>เพิ่มยอดขาย</option><option>เพิ่มผู้เข้าชมเว็บไซต์</option><option>สร้างการรับรู้แบรนด์</option></select></div>
-    <div><label for="campBudget">งบประมาณ (บาท)</label><input id="campBudget" type="number" min="0" step="1" required placeholder="100"></div>
-   </div>
-   <label for="campText">ข้อความโฆษณา</label><textarea id="campText" placeholder="เขียนข้อความโฆษณา..."></textarea>
-   <label for="campStatus">สถานะ</label><select id="campStatus"><option>แบบร่าง</option><option>รออนุมัติ</option><option>กำลังดำเนินการ</option><option>หยุดชั่วคราว</option></select>
-   <div class="actions"><button class="btn primary" type="submit">บันทึกแคมเปญ</button><button class="btn secondary" type="reset">ล้างข้อมูล</button></div>
-  </form>
- </div>
- <div class="card"><h2>รายการแคมเปญ</h2><div id="campaignList" class="empty">ยังไม่มีแคมเปญ</div></div>
-</section>
-
-<section id="clients" class="panel">
- <div class="card"><h2>👥 เพิ่มลูกค้า</h2>
-  <form id="clientForm">
-   <label for="clientName">ชื่อบุคคล / ธุรกิจ</label><input id="clientName" required maxlength="80" placeholder="ชื่อลูกค้า">
-   <label for="clientContact">ช่องทางติดต่อ (ไม่บังคับ)</label><input id="clientContact" maxlength="100" placeholder="เบอร์โทรหรือ LINE">
-   <label for="clientNotes">หมายเหตุ</label><textarea id="clientNotes" placeholder="รายละเอียดเพิ่มเติม"></textarea>
-   <div class="actions"><button class="btn primary" type="submit">บันทึกลูกค้า</button></div>
-  </form>
- </div>
- <div class="card"><h2>รายชื่อลูกค้า</h2><div id="clientList" class="empty">ยังไม่มีลูกค้า</div></div>
-</section>
-
-<section id="creator" class="panel">
- <div class="card"><h2>🤖 AI Ad Creator</h2>
-  <div class="notice">เครื่องมือสร้างข้อความช่วยคิดจากแม่แบบในเครื่อง ยังไม่ใช่ AI API และยังไม่มีการส่งข้อมูลออกไปภายนอก</div>
-  <label for="adProduct">สินค้า / บริการ / เพจ</label><input id="adProduct" placeholder="เช่น เพจเล่าเรื่อง AI">
-  <label for="adAudience">กลุ่มเป้าหมาย</label><input id="adAudience" placeholder="เช่น คนวัยทำงานที่ชอบดูคลิปสั้น">
-  <label for="adBenefit">จุดเด่นที่ต้องการสื่อ</label><input id="adBenefit" placeholder="เช่น คลิปสนุก ดูได้ทุกวัน">
-  <label for="adTone">โทนข้อความ</label><select id="adTone"><option value="friendly">เป็นกันเอง</option><option value="exciting">เร้าใจ</option><option value="professional">มืออาชีพ</option></select>
-  <div class="actions"><button class="btn primary" id="generateAd" type="button">สร้างข้อความตัวอย่าง</button></div>
-  <label for="adOutput">ข้อความที่สร้างได้</label><textarea id="adOutput" placeholder="ข้อความโฆษณาจะแสดงตรงนี้"></textarea>
-  <div class="actions"><button class="btn secondary" id="copyAd" type="button">คัดลอกข้อความ</button><button class="btn secondary" id="useAd" type="button">นำไปใส่แคมเปญ</button></div>
- </div>
-</section>
-
-<section id="reports" class="panel">
- <div class="card"><h2>📈 รายงานและงบประมาณ</h2><div class="stats">
-  <div class="stat"><span>จำนวนแคมเปญ</span><strong id="reportCount">0</strong></div>
-  <div class="stat"><span>งบประมาณตามแผน</span><strong id="reportBudget">฿0</strong></div>
- </div><p class="muted">ตัวเลขนี้เป็นข้อมูลแผนที่บันทึกในระบบ ไม่ใช่ยอดใช้จ่ายจริงจากแพลตฟอร์มโฆษณา</p></div>
- <div class="card"><h2>แยกตามแพลตฟอร์ม</h2><div id="platformReport"></div></div>
-</section>
-<footer>Social Ads Manager V2.0 · ข้อมูลเวอร์ชันนี้บันทึกไว้ในเบราว์เซอร์เครื่องนี้</footer>
-</main>
+:root{--navy:#102b4e;--blue:#1677e8;--bg:#f2f5fb;--ink:#17243a;--muted:#718096;--line:#e2e8f0;--green:#07865d;--red:#c43d4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}header{background:var(--navy);color:white;padding:22px 18px;border-radius:0 0 24px 24px}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d5e2f2}main{max-width:980px;margin:auto;padding:14px}nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}nav button,.btn{border:0;border-radius:12px;padding:12px 15px;background:#e4ebf6;color:#24354e;font-weight:650;white-space:nowrap}.active,.primary{background:var(--blue)!important;color:white!important}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}h2{font-size:18px;margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f7f9fd;border:1px solid var(--line);border-radius:14px;padding:13px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:24px}.formgrid{display:grid;gap:10px}label{font-size:13px;font-weight:650}input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:10px;background:white;font:inherit;color:var(--ink)}textarea{min-height:70px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.danger{background:#fff0f1;color:var(--red)}.good{color:var(--green)}.bad{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:18px}footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><h1>🚀 SOCIAL ADS MANAGER V4</h1><p>จัดการแคมเปญ ลูกค้า รายรับ รายจ่าย และกำไร</p></header><main>
+<nav id="nav"><button class="active" data-tab="dashboard">ภาพรวม</button><button data-tab="campaigns">แคมเปญ</button><button data-tab="clients">ลูกค้า</button><button data-tab="finance">การเงิน</button><button data-tab="reports">รายงาน</button><button data-tab="backup">สำรองข้อมูล</button></nav>
+<section id="dashboard" class="panel active"><div class="card"><h2>📊 ภาพรวมธุรกิจ</h2><div class="stats"><div class="stat"><span>แคมเปญ</span><strong id="dc">0</strong></div><div class="stat"><span>ลูกค้า</span><strong id="dl">0</strong></div><div class="stat"><span>รายรับ</span><strong id="di">฿0</strong></div><div class="stat"><span>กำไรสุทธิ</span><strong id="dp">฿0</strong></div></div></div><div class="card"><h2>รายการล่าสุด</h2><div id="recent" class="empty">ยังไม่มีข้อมูล</div></div><div class="card muted">กำไรสุทธิ = รายรับที่บันทึก − รายจ่ายที่บันทึก ระบบนี้ยังไม่เชื่อมต่อบัญชีโฆษณาจริง</div></section>
+<section id="campaigns" class="panel"><div class="card"><h2>➕ เพิ่มแคมเปญ</h2><form id="cf" class="formgrid"><label>ชื่อแคมเปญ<input id="cn" required placeholder="โปรโมทเพจ AI"></label><div class="two"><label>ลูกค้า<select id="cc"><option value="">ไม่ระบุ</option></select></label><label>แพลตฟอร์ม<select id="cp"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>อื่น ๆ</option></select></label></div><div class="two"><label>เป้าหมาย<select id="cg"><option>เพิ่มผู้ติดตาม</option><option>เพิ่มยอดขาย</option><option>เพิ่มการเข้าถึง</option><option>เพิ่มข้อความ</option><option>เพิ่มยอดวิว</option></select></label><label>งบประมาณ (บาท)<input id="cb" type="number" min="0" step=".01" required></label></div><div class="two"><label>สถานะ<select id="cs"><option>แบบร่าง</option><option>กำลังดำเนินการ</option><option>เสร็จสิ้น</option><option>ยกเลิก</option></select></label><label>วันที่เริ่ม<input id="cd" type="date"></label></div><label>รายละเอียด<textarea id="cnote"></textarea></label><button class="btn primary">บันทึกแคมเปญ</button></form></div><div class="card"><h2>รายการแคมเปญ</h2><div id="clist" class="empty">ยังไม่มีแคมเปญ</div></div></section>
+<section id="clients" class="panel"><div class="card"><h2>➕ เพิ่มลูกค้า</h2><form id="lf" class="formgrid"><label>ชื่อลูกค้า / เพจ<input id="ln" required></label><div class="two"><label>เบอร์โทร / LINE<input id="lt"></label><label>อีเมล<input id="le" type="email"></label></div><label>หมายเหตุ<textarea id="lm"></textarea></label><button class="btn primary">บันทึกลูกค้า</button></form></div><div class="card"><h2>รายชื่อลูกค้า</h2><div id="llist" class="empty">ยังไม่มีลูกค้า</div></div></section>
+<section id="finance" class="panel"><div class="card"><h2>💰 บันทึกรายรับ / รายจ่าย</h2><form id="tf" class="formgrid"><div class="two"><label>ประเภท<select id="tt"><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select></label><label>จำนวนเงิน<input id="ta" type="number" min=".01" step=".01" required></label></div><div class="two"><label>วันที่<input id="td" type="date" required></label><label>หมวดหมู่<select id="tc"><option>ค่าบริการลูกค้า</option><option>ค่าโฆษณา</option><option>ค่าเครื่องมือ / ซอฟต์แวร์</option><option>ค่าเดินทาง</option><option>อื่น ๆ</option></select></label></div><label>แคมเปญ<select id="tcam"><option value="">ไม่ระบุ</option></select></label><label>รายละเอียด<input id="tn"></label><button class="btn primary">บันทึกรายการ</button></form></div><div class="card"><h2>ประวัติการเงิน</h2><div id="tlist" class="empty">ยังไม่มีรายการ</div></div></section>
+<section id="reports" class="panel"><div class="card"><h2>📈 รายงานผลประกอบการ</h2><div class="stats"><div class="stat"><span>รายรับ</span><strong id="ri">฿0</strong></div><div class="stat"><span>รายจ่าย</span><strong id="re">฿0</strong></div><div class="stat"><span>กำไร / ขาดทุน</span><strong id="rp">฿0</strong></div><div class="stat"><span>งบแคมเปญ</span><strong id="rb">฿0</strong></div></div></div><div class="card"><h2>แยกตามแพลตฟอร์ม</h2><div id="pr"></div></div></section>
+<section id="backup" class="panel"><div class="card"><h2>🛡️ สำรองและกู้คืน</h2><p class="muted">ข้อมูล V4 เก็บในเบราว์เซอร์ของอุปกรณ์นี้ ไม่ได้ส่งขึ้น Render กรุณาดาวน์โหลดไฟล์สำรองเป็นระยะ</p><div class="actions"><button class="btn primary" id="export">⬇️ ดาวน์โหลดไฟล์สำรอง</button><button class="btn" id="import">⬆️ กู้คืนจากไฟล์</button><input id="file" type="file" accept="application/json" hidden></div><p class="muted">การกู้คืนจะแทนที่ข้อมูล V4 ปัจจุบัน</p></div><div class="card"><h2>ล้างข้อมูล</h2><button class="btn danger" id="clear">ล้างข้อมูลทั้งหมด</button></div></section>
+<footer>Social Ads Manager V4 · ข้อมูลเก็บในเบราว์เซอร์นี้</footer></main>
 <script>
-const STORE_KEY="sam_v2_workspace";
-let state=loadState();
-function loadState(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
-  if(saved && Array.isArray(saved.campaigns) && Array.isArray(saved.clients)) return saved;
- }catch(e){console.warn("อ่านข้อมูลในเครื่องไม่สำเร็จ",e)}
- return {campaigns:[],clients:[]};
-}
-function saveState(){
- try{
-  localStorage.setItem(STORE_KEY,JSON.stringify(state));
-  updateStorageStatus();
-  render();
- }catch(e){
-  alert("บันทึกข้อมูลในโทรศัพท์ไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม กรุณาสำรองข้อมูลหรือลบไฟล์ที่ไม่จำเป็น");
-  console.error(e);
- }
-}
-function updateStorageStatus(){
- const el=document.getElementById("storageStatus");
- if(!el)return;
- try{
-  const saved=localStorage.getItem(STORE_KEY);
-  el.textContent=saved!==null?"✓ บันทึกในโทรศัพท์เครื่องนี้แล้ว":"พร้อมบันทึกข้อมูลในโทรศัพท์";
- }catch(e){el.textContent="ไม่สามารถเข้าถึงพื้นที่จัดเก็บในเครื่องได้"}
-}
-document.getElementById("exportBackup").addEventListener("click",()=>{
- const payload={app:"Social Ads Manager",version:3,exportedAt:new Date().toISOString(),data:state};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="social-ads-manager-backup-"+new Date().toISOString().slice(0,10)+".json";
- document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-});
-document.getElementById("importBackup").addEventListener("click",()=>document.getElementById("backupFile").click());
-document.getElementById("backupFile").addEventListener("change",async e=>{
- const file=e.target.files&&e.target.files[0];if(!file)return;
- try{
-  const parsed=JSON.parse(await file.text());
-  const restored=parsed.data||parsed;
-  if(!restored||!Array.isArray(restored.campaigns)||!Array.isArray(restored.clients))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
-  if(!confirm("การกู้คืนจะแทนที่ข้อมูลปัจจุบันด้วยข้อมูลในไฟล์สำรอง ต้องการดำเนินการหรือไม่?"))return;
-  state={campaigns:restored.campaigns,clients:restored.clients};
-  saveState();alert("กู้คืนข้อมูลเรียบร้อยแล้ว");
- }catch(err){alert("อ่านไฟล์สำรองไม่ได้ กรุณาเลือกไฟล์ JSON ที่ส่งออกจากระบบนี้");}
- finally{e.target.value=""}
-});
-function money(n){return "฿"+Number(n||0).toLocaleString("th-TH")}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));window.scrollTo({top:0,behavior:"smooth"})}));
-document.getElementById("campaignForm").addEventListener("submit",e=>{e.preventDefault();const c={id:Date.now(),name:campName.value.trim(),clientId:campClient.value,platform:campPlatform.value,goal:campGoal.value,budget:Number(campBudget.value),text:campText.value.trim(),status:campStatus.value,created:new Date().toISOString()};if(!c.name||c.budget<0)return alert("กรุณาตรวจสอบชื่อแคมเปญและงบประมาณ");state.campaigns.unshift(c);e.target.reset();saveState();alert("บันทึกแคมเปญแล้ว")});
-document.getElementById("clientForm").addEventListener("submit",e=>{e.preventDefault();state.clients.push({id:String(Date.now()),name:clientName.value.trim(),contact:clientContact.value.trim(),notes:clientNotes.value.trim()});e.target.reset();saveState();alert("บันทึกลูกค้าแล้ว")});
-function deleteCampaign(id){if(confirm("ต้องการลบแคมเปญนี้หรือไม่?")){state.campaigns=state.campaigns.filter(x=>x.id!==id);saveState()}}
-function deleteClient(id){if(confirm("ต้องการลบลูกค้านี้หรือไม่? แคมเปญเดิมจะยังอยู่")){state.clients=state.clients.filter(x=>x.id!==id);state.campaigns.forEach(c=>{if(c.clientId===id)c.clientId=""});saveState()}}
-function render(){
- const total=state.campaigns.reduce((s,c)=>s+Number(c.budget||0),0);
- statCampaigns.textContent=state.campaigns.length;statBudget.textContent=money(total);statClients.textContent=state.clients.length;
- reportCount.textContent=state.campaigns.length;reportBudget.textContent=money(total);
- campClient.innerHTML='<option value="">เจ้าของบัญชี / ยังไม่ระบุ</option>'+state.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
- const clientNameById=id=>state.clients.find(x=>x.id===id)?.name||"ไม่ระบุลูกค้า";
- campaignList.innerHTML=state.campaigns.length?state.campaigns.map(c=>`<div class="item"><div class="item-top"><b>${esc(c.name)}</b><span class="pill">${esc(c.status)}</span></div><p class="muted">${esc(c.platform)} · ${esc(c.goal)} · ${money(c.budget)}</p><p class="muted">ลูกค้า: ${esc(clientNameById(c.clientId))}</p>${c.text?`<p>${esc(c.text)}</p>`:""}<div class="actions"><button class="btn danger" onclick="deleteCampaign(${c.id})">ลบ</button></div></div>`).join(""):'<div class="empty">ยังไม่มีแคมเปญ</div>';
- recentCampaigns.innerHTML=state.campaigns.length?state.campaigns.slice(0,3).map(c=>`<div class="item"><b>${esc(c.name)}</b><div class="muted">${esc(c.platform)} · ${money(c.budget)} · ${esc(c.status)}</div></div>`).join(""):'<div class="empty">ยังไม่มีแคมเปญ</div>';
- clientList.innerHTML=state.clients.length?state.clients.map(c=>`<div class="item"><div class="item-top"><b>${esc(c.name)}</b><button class="btn danger" onclick="deleteClient('${esc(c.id)}')">ลบ</button></div><p class="muted">${esc(c.contact||"ไม่ระบุช่องทางติดต่อ")}</p>${c.notes?`<p>${esc(c.notes)}</p>`:""}</div>`).join(""):'<div class="empty">ยังไม่มีลูกค้า</div>';
- const platforms=["Facebook","Instagram","TikTok","YouTube"];
- platformReport.innerHTML=platforms.map(p=>{const rows=state.campaigns.filter(c=>c.platform===p);return `<div class="item"><b>${p}</b><div class="muted">${rows.length} แคมเปญ · งบตามแผน ${money(rows.reduce((s,c)=>s+c.budget,0))}</div></div>`}).join("");
-}
-generateAd.addEventListener("click",()=>{const product=adProduct.value.trim(),audience=adAudience.value.trim(),benefit=adBenefit.value.trim();if(!product||!audience||!benefit)return alert("กรอกสินค้า กลุ่มเป้าหมาย และจุดเด่นให้ครบก่อน");const lead=adTone.value==="exciting"?"อย่าพลาด! ":adTone.value==="professional"?"ขอแนะนำ ":"มารู้จักกับ ";const close=adTone.value==="exciting"?"สนใจแล้ว กดดูรายละเอียดได้เลย!":adTone.value==="professional"?"สอบถามข้อมูลเพิ่มเติมได้เลย":"แวะมาดูกัน แล้วบอกเราหน่อยว่าคุณคิดอย่างไร";adOutput.value=`${lead}${product}\n\nสำหรับ${audience} ที่กำลังมองหา${benefit}\n\n${close}\n\n#${product.replace(/\\s+/g,"")} #SocialAds`});
-copyAd.addEventListener("click",async()=>{if(!adOutput.value)return alert("ยังไม่มีข้อความให้คัดลอก");try{await navigator.clipboard.writeText(adOutput.value);alert("คัดลอกแล้ว")}catch(e){adOutput.select();alert("เลือกข้อความแล้ว กรุณากดคัดลอกจากเมนูมือถือ")}});
-
-
-
-document.getElementById("useAd").addEventListener("click", () => {
-  const output = document.getElementById("adOutput");
-  const campaignText = document.getElementById("campText");
-  const campaignForm = document.getElementById("campaignForm");
-
-  if (!output || !campaignText || !campaignForm) {
-    alert("ไม่พบช่องข้อมูลที่จำเป็น");
-    return;
-  }
-
-  const text = output.value.trim();
-
-  if (!text) {
-    alert("กรุณาสร้างข้อความโฆษณาก่อน");
-    return;
-  }
-
-  // สลับไปหน้าแคมเปญโดยตรง
-  document.querySelectorAll("nav button").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.tab === "campaigns"
-    );
-  });
-
-  document.querySelectorAll(".panel").forEach(panel => {
-    panel.classList.toggle(
-      "active",
-      panel.id === "campaigns"
-    );
-  });
-
-  // นำข้อความไปใส่ในช่องแคมเปญ
-  campaignText.value = text;
-  campaignText.dispatchEvent(
-    new Event("input", { bubbles: true })
-  );
-
-  campaignText.dispatchEvent(
-    new Event("change", { bubbles: true })
-  );
-
-  campaignForm.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-  setTimeout(() => campaignText.focus(), 300);
-});
-
-
-render();
-updateStorageStatus();
-</script>
-</body>
-</html>
-
+const KEY='sam_v4_data', $=id=>document.getElementById(id), blank=()=>({campaigns:[],clients:[],tx:[]});let data;try{data={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){data=blank()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6), money=n=>'฿'+Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function del(k,id){if(confirm('ลบรายการนี้หรือไม่?')){data[k]=data[k].filter(x=>x.id!==id);if(k==='clients')data.campaigns.forEach(c=>{if(c.client===id)c.client='' });save()}}window.del=del;
+function render(){let inc=data.tx.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),out=data.tx.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0),bud=data.campaigns.reduce((a,x)=>a+x.budget,0);$('dc').textContent=data.campaigns.length;$('dl').textContent=data.clients.length;$('di').textContent=money(inc);$('dp').textContent=money(inc-out);$('dp').className=inc-out<0?'bad':'good';$('ri').textContent=money(inc);$('re').textContent=money(out);$('rp').textContent=money(inc-out);$('rb').textContent=money(bud);
+$('cc').innerHTML='<option value="">ไม่ระบุ</option>'+data.clients.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('tcam').innerHTML='<option value="">ไม่ระบุ</option>'+data.campaigns.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+$('clist').innerHTML=data.campaigns.length?data.campaigns.map(x=>`<div class="item"><b>${esc(x.name)}</b> · ${esc(x.status)}<p class="muted">${esc(x.platform)} · ${esc(x.goal)} · ${money(x.budget)}</p><p class="muted">ลูกค้า: ${esc(data.clients.find(c=>c.id===x.client)?.name||'ไม่ระบุ')}</p><button class="btn danger" onclick="del('campaigns','${x.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีแคมเปญ</div>';
+$('llist').innerHTML=data.clients.length?data.clients.map(x=>`<div class="item"><b>${esc(x.name)}</b><p class="muted">${esc(x.contact||'')} ${esc(x.email||'')}</p><p>${esc(x.note||'')}</p><button class="btn danger" onclick="del('clients','${x.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีลูกค้า</div>';
+$('tlist').innerHTML=data.tx.length?[...data.tx].reverse().map(x=>`<div class="item"><b class="${x.type==='income'?'good':'bad'}">${x.type==='income'?'รายรับ +':'รายจ่าย −'}${money(x.amount)}</b><p class="muted">${esc(x.date)} · ${esc(x.category)} · ${esc(x.note||'')}</p><button class="btn danger" onclick="del('tx','${x.id}')">ลบ</button></div>`).join(''):'<div class="empty">ยังไม่มีรายการ</div>';
+$('recent').innerHTML=data.tx.length?[...data.tx].slice(-3).reverse().map(x=>`<div class="item">${x.type==='income'?'รายรับ':'รายจ่าย'} ${money(x.amount)}<p class="muted">${esc(x.date)} · ${esc(x.note||x.category)}</p></div>`).join(''):'ยังไม่มีข้อมูล';
+$('pr').innerHTML=['Facebook','Instagram','TikTok','YouTube','อื่น ๆ'].map(p=>{let a=data.campaigns.filter(x=>x.platform===p);return `<div class="item"><b>${p}</b><p class="muted">${a.length} แคมเปญ · ${money(a.reduce((s,x)=>s+x.budget,0))}</p></div>`}).join('')}
+$('nav').onclick=e=>{let b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))};
+$('cf').onsubmit=e=>{e.preventDefault();data.campaigns.unshift({id:uid(),name:$('cn').value.trim(),client:$('cc').value,platform:$('cp').value,goal:$('cg').value,budget:+$('cb').value,status:$('cs').value,date:$('cd').value,note:$('cnote').value});e.target.reset();save();alert('บันทึกแคมเปญแล้ว')};
+$('lf').onsubmit=e=>{e.preventDefault();data.clients.push({id:uid(),name:$('ln').value.trim(),contact:$('lt').value,email:$('le').value,note:$('lm').value});e.target.reset();save();alert('บันทึกลูกค้าแล้ว')};
+$('tf').onsubmit=e=>{e.preventDefault();data.tx.push({id:uid(),type:$('tt').value,amount:+$('ta').value,date:$('td').value,category:$('tc').value,campaign:$('tcam').value,note:$('tn').value});e.target.reset();$('td').value=new Date().toISOString().slice(0,10);save();alert('บันทึกรายการแล้ว')};
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({app:'Social Ads Manager V4',data},null,2)],{type:'application/json'}));a.href=u;a.download='social-ads-manager-v4-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let j=JSON.parse(await e.target.files[0].text()),d=j.data||j;if(!Array.isArray(d.campaigns)||!Array.isArray(d.clients)||!Array.isArray(d.tx))throw Error('ไฟล์ไม่ถูกต้อง');if(confirm('แทนที่ข้อมูล V4 ปัจจุบันหรือไม่?')){data=d;save();alert('กู้คืนสำเร็จ')}}catch(x){alert('กู้คืนไม่สำเร็จ: '+x.message)}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('ยืนยันลบข้อมูลทั้งหมด?')){data=blank();save()}};$('cd').value=$('td').value=new Date().toISOString().slice(0,10);render();
+</script></body></html>
