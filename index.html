@@ -61,6 +61,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <div class="item">▶️ <b>YouTube</b><div class="muted">Google Ads · เตรียมเชื่อม API</div></div>
  </div></div>
  <div class="card"><h2>🕘 แคมเปญล่าสุด</h2><div id="recentCampaigns" class="empty">ยังไม่มีแคมเปญ</div></div>
+ <div class="card">
+  <h2>📱 ข้อมูลในโทรศัพท์</h2>
+  <p class="muted">ข้อมูลแคมเปญและลูกค้าจะบันทึกไว้ในเบราว์เซอร์เครื่องนี้ ไม่ได้ส่งไปเก็บบน Render</p>
+  <p id="storageStatus" class="pill">กำลังตรวจสอบพื้นที่จัดเก็บ...</p>
+  <div class="actions">
+   <button class="btn primary" type="button" id="exportBackup">⬇️ สำรองข้อมูล</button>
+   <button class="btn secondary" type="button" id="importBackup">⬆️ กู้คืนข้อมูล</button>
+   <input type="file" id="backupFile" accept="application/json,.json" hidden>
+  </div>
+  <p class="muted">ควรสำรองข้อมูลเป็นระยะ และก่อนเปลี่ยนโทรศัพท์ ล้างข้อมูลเบราว์เซอร์ หรือถอนการติดตั้งแอป</p>
+ </div>
 </section>
 
 <section id="campaigns" class="panel">
@@ -118,8 +129,52 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <script>
 const STORE_KEY="sam_v2_workspace";
 let state=loadState();
-function loadState(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{campaigns:[],clients:[]}}catch(e){return{campaigns:[],clients:[]}}}
-function saveState(){localStorage.setItem(STORE_KEY,JSON.stringify(state));render()}
+function loadState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+  if(saved && Array.isArray(saved.campaigns) && Array.isArray(saved.clients)) return saved;
+ }catch(e){console.warn("อ่านข้อมูลในเครื่องไม่สำเร็จ",e)}
+ return {campaigns:[],clients:[]};
+}
+function saveState(){
+ try{
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+  updateStorageStatus();
+  render();
+ }catch(e){
+  alert("บันทึกข้อมูลในโทรศัพท์ไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม กรุณาสำรองข้อมูลหรือลบไฟล์ที่ไม่จำเป็น");
+  console.error(e);
+ }
+}
+function updateStorageStatus(){
+ const el=document.getElementById("storageStatus");
+ if(!el)return;
+ try{
+  const saved=localStorage.getItem(STORE_KEY);
+  el.textContent=saved!==null?"✓ บันทึกในโทรศัพท์เครื่องนี้แล้ว":"พร้อมบันทึกข้อมูลในโทรศัพท์";
+ }catch(e){el.textContent="ไม่สามารถเข้าถึงพื้นที่จัดเก็บในเครื่องได้"}
+}
+document.getElementById("exportBackup").addEventListener("click",()=>{
+ const payload={app:"Social Ads Manager",version:3,exportedAt:new Date().toISOString(),data:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="social-ads-manager-backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+document.getElementById("importBackup").addEventListener("click",()=>document.getElementById("backupFile").click());
+document.getElementById("backupFile").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const restored=parsed.data||parsed;
+  if(!restored||!Array.isArray(restored.campaigns)||!Array.isArray(restored.clients))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+  if(!confirm("การกู้คืนจะแทนที่ข้อมูลปัจจุบันด้วยข้อมูลในไฟล์สำรอง ต้องการดำเนินการหรือไม่?"))return;
+  state={campaigns:restored.campaigns,clients:restored.clients};
+  saveState();alert("กู้คืนข้อมูลเรียบร้อยแล้ว");
+ }catch(err){alert("อ่านไฟล์สำรองไม่ได้ กรุณาเลือกไฟล์ JSON ที่ส่งออกจากระบบนี้");}
+ finally{e.target.value=""}
+});
 function money(n){return "฿"+Number(n||0).toLocaleString("th-TH")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));window.scrollTo({top:0,behavior:"smooth"})}));
@@ -196,6 +251,7 @@ document.getElementById("useAd").addEventListener("click", () => {
 
 
 render();
+updateStorageStatus();
 </script>
 </body>
 </html>
